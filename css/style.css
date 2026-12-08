@@ -135,13 +135,58 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--azul); outline-
 }
 .icone svg { width: 26px; height: 26px; }
 
-.equipamentos { margin-top: 36px; padding-top: 28px; border-top: 1px solid #e1e8f2; }
-.equipamentos h3 { color: var(--azul-escuro); font-size: 1.1rem; font-weight: 600; letter-spacing: -.02em; }
-.equipamentos-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
-.equipamentos-lista > div { min-width: 0; padding-left: 14px; border-left: 2px solid var(--azul); }
-.equipamentos-lista dt { margin-bottom: 6px; color: var(--azul-escuro); font-size: .9rem; font-weight: 600; }
-.equipamentos-lista dd { color: var(--texto-claro); font-size: .8rem; line-height: 1.7; }
-.equipamentos-consulta { margin-top: 22px; color: var(--texto-claro); font-size: .8rem; }
+.equipamentos { margin-top: 36px; padding-top: 28px; border-top: 1px solid #e1e8f2; text-align: center; }
+.equipamentos h3 { color: var(--azul-escuro); font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.equipamentos h3 .destaque { color: var(--azul); }
+.equipamentos-sub { margin: 10px auto 0; max-width: 520px; color: var(--texto-claro); font-size: .9rem; }
+
+.equipamentos-grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 18px;
+    max-width: 680px;
+    margin: 56px auto 0;
+}
+.eq-card { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.eq-card img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 170px;
+    height: 88px;
+    object-fit: contain;
+    margin-bottom: -30px;
+    transition: transform .25s ease;
+}
+.eq-card-nome {
+    width: 100%;
+    padding: 40px 12px 16px;
+    background: var(--azul);
+    color: var(--branco);
+    font-size: .95rem;
+    font-weight: 600;
+    border-radius: var(--raio);
+    transition: background .2s ease, transform .2s ease;
+}
+.eq-card:hover img { transform: translateY(-4px); }
+.eq-card:hover .eq-card-nome { background: var(--azul-escuro); transform: translateY(-2px); }
+
+.equipamentos-acao { margin-top: 40px; }
+.btn-orcamento {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--azul);
+    color: var(--branco);
+    font-size: .9rem;
+    font-weight: 600;
+    border-radius: var(--raio);
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(7, 24, 58, .15);
+    transition: background .2s ease, transform .2s ease;
+}
+.btn-orcamento:hover { background: var(--azul-escuro); transform: translateY(-2px); }
+
+.equipamentos-consulta { margin-top: 18px; color: var(--texto-claro); font-size: .8rem; }
 .equipamentos-consulta a { color: var(--azul); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 
 .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -190,6 +235,44 @@ details p { margin-top: 10px; color: var(--texto-claro); }
 .rodape-regioes { display: inline-block; margin-top: 8px; color: #c4d7f2; font-size: .75rem; }
 .rodape-regioes:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+/* Instagram no rodapé */
+.rodape-instagram {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rodape-instagram > p:first-child {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.rodape-instagram a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    color: #c4d7f2;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.rodape-instagram a:hover {
+    color: #ffffff;
+}
+
+.rodape-instagram svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.rodape-instagram > p:last-child {
+    font-size: 0.82rem;
+    color: #b4c1d8;
+}
+
+
 /* ===== Botão fixo do WhatsApp ===== */
 .whatsapp-fixo {
     position: fixed; right: 18px; bottom: 18px; z-index: 20; display: grid; place-items: center;
@@ -213,8 +296,7 @@ details p { margin-top: 10px; color: var(--texto-claro); }
     .hero-descricao { max-width: 520px; }
     .hero::before { background: linear-gradient(180deg, rgba(3, 10, 19, .65), transparent 120px), linear-gradient(90deg, rgba(3, 10, 19, .94), rgba(3, 10, 19, .65)), linear-gradient(0deg, rgba(3, 10, 19, .8), transparent); }
     .grade, .passos { grid-template-columns: repeat(2, 1fr); }
-    .equipamentos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
-    .cobertura-cabecalho { display: block; }
+    .equipamentos-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 14px; margin-top: 48px; }
     .cobertura-cabecalho > p { max-width: 560px; margin-top: 20px; }
     .cobertura-regiao { padding: 24px 18px; }
     .cobertura-regiao h3 { font-size: 1rem; }
